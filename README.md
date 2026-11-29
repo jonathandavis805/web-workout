@@ -28,6 +28,8 @@ Hosted on Cloudflare Pages at https://gruuveworkout.com. The React client lives 
 
 `sbx env run` creates the `web-workout` sandbox from `sbxenv.yaml` on first use and attaches Claude. The agent works on its own clone of the last commit (Node and dependencies installed by `scripts/sandbox-setup.sh`) and pushes to GitHub as you; `git fetch sandbox-web-workout` pulls in commits it hasn't pushed. Ports 8788 and 5173 are published to the same ports on the Mac. `.dev.vars` isn't in the clone, so copy it in for sign-in: `sbx exec -i web-workout sh -c 'cat > .dev.vars' < .dev.vars`. `sbx env rm` deletes the sandbox.
 
+Claude runs on your personal subscription with the settings, `CLAUDE.md`, plugins and memory from `~/.claude-personal` (`~/.claude-personal/sandbox-sync.sh SANDBOX` copies them in; rerun it after changing them). Once per Mac, make the token it uses: run `CLAUDE_CONFIG_DIR=~/.claude-personal claude setup-token`, then `security add-generic-password -U -a "$USER" -s claude-sandbox-token -T /usr/bin/security -w` and paste the token.
+
 ## Testing
 
 `npm run build && npm test` runs the API end-to-end against a throwaway local D1 database. CI runs it on every PR.
