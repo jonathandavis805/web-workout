@@ -1,5 +1,4 @@
 import { Lesson } from "./Tutorial";
-import { Print } from "./Library";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getWorkout, completeWorkout } from "../api";
@@ -148,9 +147,7 @@ function Session({ workout, reset }: { workout: Workout; reset: () => void }) {
       <Link to="/" className="font-semibold">
         ← My workouts
       </Link>
-      <div className="spine">
-        <Print id={workout.id!} />
-      </div>
+      <div className="spine" aria-hidden="true" />
       <section className="player text-center text-white rounded-3xl p-6 sm:p-10">
         <p className="uppercase tracking-widest text-xs font-bold text-teal-200">
           {workout.name}

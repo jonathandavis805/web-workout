@@ -1,0 +1,328 @@
+[data-theme="simple"] {
+  --stock: #fcfbf7;
+  --ink: #222921;
+  --rule: #dadcd2;
+  --leaf: #345f4b;
+  --soft: #e5eee6;
+  --muted: #60685f;
+  --book: Georgia, "Times New Roman", serif;
+
+  & :focus-visible {
+    outline-color: var(--leaf);
+  }
+  & .mast,
+  & .library,
+  & .editor {
+    width: min(820px, 91%);
+  }
+  & .mast {
+    border: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  & .mast :is(.brand, .brand:hover) {
+    font: italic bold 28px/1 var(--book);
+    color: var(--ink);
+    letter-spacing: -0.055em;
+    text-shadow: none;
+    transform: none;
+  }
+  & .brand img,
+  & .spine,
+  & .mast nav .active:after {
+    display: none;
+  }
+  & .mast nav a {
+    font-weight: 500;
+  }
+  & .mast :is(a:hover, .active) {
+    color: var(--leaf);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  & .mast nav .active {
+    font-weight: 700;
+  }
+  & .heading {
+    margin: clamp(34px, 7vw, 90px) 0 26px;
+    gap: 10px;
+  }
+  & h1,
+  & .editor h1,
+  & .heading h1,
+  & .player h1,
+  & .editor form h2,
+  & .lesson h2,
+  & .editor .lesson h2 {
+    font: normal clamp(34px, 5vw, 54px)/1.12 var(--book);
+    color: var(--ink);
+    letter-spacing: -0.05em;
+    transform: none;
+    text-shadow: none;
+    text-transform: none;
+    margin-left: 0;
+  }
+  & .heading .primary {
+    padding: 0;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 5px;
+    border: 0;
+    color: var(--leaf);
+    background: none;
+  }
+  & .heading .primary:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  & .shelves {
+    display: block;
+  }
+  & .simple-row {
+    display: grid;
+    align-items: start;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 20px;
+    padding: 25px 0;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  & .simple-row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  & .simple-play,
+  & .simple-actions > * {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    margin-top: 5px;
+  }
+  & .simple-play {
+    background: var(--soft);
+    color: var(--leaf);
+    padding-left: 2px;
+  }
+  & .simple-play:hover {
+    background: var(--leaf);
+    color: var(--stock);
+  }
+  & .simple-actions {
+    display: flex;
+    color: var(--muted);
+  }
+  & .simple-actions a:hover {
+    background: var(--soft);
+    color: var(--leaf);
+  }
+  & .simple-actions button:hover {
+    color: #aa3029;
+    background: #faeae5;
+  }
+  & .simple-row summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 16px;
+    list-style: none;
+  }
+  & .simple-row summary::-webkit-details-marker {
+    display: none;
+  }
+  & .simple-name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+  & .simple-description,
+  & .simple-rounds {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  & .simple-description {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .simple-rounds {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  & .simple-row summary:hover :is(.simple-name, .simple-rounds) {
+    color: var(--leaf);
+  }
+  & .simple-row details[open] .simple-rounds svg {
+    transform: rotate(180deg);
+  }
+  & .simple-row details[open] .simple-description {
+    visibility: hidden;
+  }
+  & .simple-row ol {
+    border-left: 2px solid var(--rule);
+    padding-left: 16px;
+    margin-top: -8px;
+  }
+  & .simple-row li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    gap: 10px;
+    padding: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  & .simple-row li span:last-child {
+    white-space: nowrap;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  & .editor {
+    padding: 32px 0 80px;
+  }
+  & .editor form {
+    border-top: 1px solid var(--rule);
+  }
+  & .editor form h2,
+  & .lesson h2,
+  & .editor .lesson h2 {
+    font-size: 26px;
+  }
+  & .lesson header {
+    background: var(--stock);
+    color: var(--ink);
+  }
+  & .editor form .bg-gray-50 {
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    padding-inline: 0;
+  }
+  & .editor input:not([type="checkbox"]),
+  & .editor select {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+  }
+  & .editor input:focus,
+  & .editor select:focus {
+    outline-color: var(--leaf);
+  }
+  & .editor [role="option"]:is(:hover, [aria-selected="true"]) {
+    background: var(--soft);
+  }
+  & .editor .text-blue-600,
+  & .editor .watch,
+  & .lesson .lesson-controls strong span {
+    color: var(--leaf);
+  }
+  & .editor .peer:checked + div {
+    background: var(--leaf);
+  }
+  & .player {
+    background: none;
+    color: var(--ink);
+    padding-inline: 0;
+  }
+  & .player > p:first-child,
+  & .player > p,
+  & .player .guide,
+  & .player .text-teal-200 {
+    color: var(--muted);
+    font: normal 15px/1.45 var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  & .player > p:first-child {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & .player progress {
+    height: 4px;
+  }
+  & .player progress,
+  & .player input,
+  & .lesson .lesson-controls input[type="range"] {
+    accent-color: var(--leaf);
+  }
+  & .player .readout {
+    font-family: var(--font-sans);
+    font-weight: 450;
+    color: var(--leaf);
+    letter-spacing: -0.07em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .player .inline-demo,
+  & .lesson .studio {
+    background: #f2f3ec;
+  }
+  & .lesson button:hover,
+  & .lesson button[aria-pressed="true"] {
+    background: var(--leaf);
+    color: white;
+  }
+  & .player .primary,
+  & .editor form button[type="submit"],
+  & #root button.bg-blue-600 {
+    background: var(--leaf);
+    border: 0;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    min-height: 48px;
+  }
+  & .player .primary:enabled:hover,
+  & .editor form button[type="submit"]:hover,
+  & #root button.bg-blue-600:hover {
+    background: var(--ink);
+    color: white;
+  }
+
+  @media (max-width: 680px) {
+    & .heading h1,
+    & .editor h1 {
+      font-size: clamp(28px, 8vw, 36px);
+    }
+    & .heading .primary {
+      font-size: 14px;
+    }
+    & .simple-row {
+      gap: 8px;
+      padding: 18px 0;
+    }
+    & .simple-play {
+      width: 38px;
+      height: 38px;
+    }
+    & .simple-actions > * {
+      width: 36px;
+    }
+    & .simple-row summary {
+      display: block;
+    }
+    & .simple-name {
+      font-size: 18px;
+    }
+    & .simple-rounds {
+      gap: 4px;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    & .simple-description {
+      display: none;
+    }
+    & .simple-row ol {
+      margin: 12px -76px 0 0;
+      padding-left: 10px;
+    }
+    & .simple-row:not(:has(.simple-actions)) ol {
+      margin-right: 0;
+    }
+    & .player {
+      padding-inline: 0;
+    }
+  }
+}

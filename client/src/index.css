@@ -157,33 +157,9 @@ h1,
 }
 .print {
   width: 100%;
-  background: var(--paper);
+
   display: block;
   aspect-ratio: 360/184;
-}
-.ink0 {
-  --paper: #3444e7;
-  color: #e2e8ff;
-}
-.ink1 {
-  --paper: #ff5c36;
-  color: #241912;
-}
-.ink2 {
-  --paper: #ffcf40;
-  color: #232118;
-}
-.ink3 {
-  --paper: #deeb87;
-  color: #174b39;
-}
-.ink4 {
-  --paper: #d3b5ff;
-  color: #452086;
-}
-.ink5 {
-  --paper: #152c2a;
-  color: #94efc6;
 }
 .art span,
 .metadata,
@@ -418,9 +394,6 @@ h1,
 .spine {
   margin-top: 16px;
 }
-.spine .print {
-  height: clamp(24px, 4vw, 50px);
-}
 .player:has(video) .readout {
   font-size: clamp(56px, 7vw, 90px);
   margin-top: 6px;
@@ -434,5 +407,188 @@ h1,
   }
   .player video {
     max-height: 145px;
+  }
+}
+
+:where(html) {
+  & {
+    --ink: #1b1946;
+    --stock: #fbf9ff;
+    --punch: #ff649f;
+    --rule: #cfcae6;
+  }
+
+  .player {
+    background: #1b1946;
+  }
+  /* Fitness tape edition */
+  & {
+    --pool: #37e2cc;
+    --sun: #ffe650;
+    --orchid: #a590ff;
+  }
+  .mast {
+    border-bottom: 3px solid;
+  }
+  .brand {
+    transform: skew(-10deg);
+    font-size: 36px;
+    text-shadow: 2px 2px var(--pool);
+  }
+  .mast nav a {
+    font-weight: 850;
+  }
+  .mast nav .active:after {
+    transform: skew(-24deg);
+    height: 6px;
+    background: var(--pool);
+  }
+  .heading h1,
+  .editor h1,
+  .sleeve h2,
+  .player h1 {
+    transform: skew(-8deg);
+    margin-left: 0.06em;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+  }
+  .heading h1,
+  .editor h1 {
+    text-shadow:
+      3px 3px var(--punch),
+      6px 6px var(--sun);
+  }
+  .heading {
+    margin-block: 44px 36px;
+  }
+  .sleeve,
+  .editor form .bg-gray-50 {
+    border: 3px solid var(--ink);
+    background: white;
+  }
+  .art {
+    border-bottom: 3px solid;
+  }
+  .art span {
+    top: 12px;
+    left: 12px;
+    background: var(--ink);
+    padding: 4px 8px;
+    color: white;
+    transform: rotate(-5deg);
+  }
+  .metadata {
+    font-weight: 800;
+    letter-spacing: 0.09em;
+  }
+  .metadata b {
+    color: #d42470;
+    font-size: 13px;
+  }
+  .sleeve li {
+    border-top: 1px dashed #aca6c9;
+  }
+  .sleeve h2 {
+    margin-top: 10px;
+  }
+  .sleeve small,
+  .sleeve footer button {
+    color: #574f7b;
+  }
+  .start,
+  .primary,
+  .editor button[type="submit"],
+  #root button.bg-blue-600 {
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+  }
+  .start,
+  .editor button[type="submit"],
+  #root button.bg-blue-600 {
+    background: var(--pool);
+    color: var(--ink);
+  }
+  .heading .primary {
+    background: var(--sun);
+  }
+  .start:hover,
+  .heading .primary:hover,
+  .editor button[type="submit"]:hover,
+  #root button.bg-blue-600:hover {
+    background: var(--punch);
+    color: var(--ink);
+  }
+  .editor input:not([type="checkbox"]),
+  .editor select {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+  }
+  .editor form h2 {
+    color: var(--ink);
+  }
+  .editor [role="option"]:is(:hover, [aria-selected="true"]) {
+    background: var(--pool);
+  }
+  .player h1 {
+    color: white;
+    text-shadow: 3px 3px #cc357d;
+  }
+  .player .readout,
+  .player > p:first-child {
+    color: var(--sun);
+  }
+  .player progress,
+  .player input {
+    accent-color: var(--pool);
+  }
+  .player .primary {
+    background: var(--stock);
+  }
+  .player .primary:last-child {
+    background: var(--pool);
+  }
+  .player .primary:enabled:hover {
+    color: var(--ink);
+    background: var(--sun);
+  }
+  .player .inline-demo,
+  .lesson .studio {
+    background: #faf8ff;
+  }
+  .lesson .lesson-controls strong span {
+    color: #5534b4;
+  }
+  .spine {
+    height: 22px;
+    overflow: hidden;
+    background: repeating-linear-gradient(
+      115deg,
+      var(--pool) 0 24px,
+      var(--ink) 24px 30px,
+      var(--punch) 30px 54px,
+      var(--ink) 54px 60px,
+      var(--sun) 60px 84px,
+      var(--ink) 84px 90px
+    );
+  }
+
+  @media (max-width: 680px) {
+    .heading {
+      margin-block: 26px;
+    }
+    .heading h1 {
+      font-size: clamp(28px, 8.8vw, 52px);
+      text-shadow:
+        2px 2px var(--punch),
+        4px 4px var(--sun);
+    }
+    .heading .primary {
+      padding: 0 8px;
+    }
+    .brand {
+      font-size: 30px;
+    }
   }
 }
