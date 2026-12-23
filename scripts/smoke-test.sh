@@ -43,8 +43,12 @@ ID=$(echo "$W" | sed -E 's/.*"id":([0-9]+),"name":"Test".*/\1/')
 check "create" "$(echo "$W" | sed -E 's/"id":[0-9]+/"id":N/g')" '{"id":N,"name":"Test","spotifyUrl":null,"exercises":[{"id":N,"name":"Squats","duration":30,"order":0},{"id":N,"name":"Plank","duration":60,"order":1}],"circuits":2,"isPublic":true}'
 check "create no name" "$(code -H "$A" -H 'Content-Type: application/json' -d '{}' $B/api/workouts)" 400
 check "list" "$(curl -s -H "$A" $B/api/workouts | grep -o '"name":"Test"')" '"name":"Test"'
-check "get other user's" "$(code -H "$Bo" $B/api/workouts/$ID)" 404
 check "public list (bob sees)" "$(curl -s -H "$Bo" "$B/api/public/workouts?page=0" | grep -o '"name":"Test"')" '"name":"Test"'
+check "play public" "$(code -H "$Bo" $B/api/workouts/$ID)" 200
+check "cannot edit public" "$(code -X PUT -H "$Bo" $B/api/workouts/$ID)" 404
+check "invalid reps" "$(code -H "$A" -H 'Content-Type: application/json' -d '{"name":"Bad","exercises":[{"name":"Squat","reps":0}]}' $B/api/workouts)" 400
+check "rep update" "$(curl -s -X PUT -H "$A" -H 'Content-Type: application/json' -d '{"name":"Set","exercises":[{"name":"Squat","reps":12}]}' $B/api/workouts/$ID | grep -o '"reps":12')" '"reps":12'
+check "private" "$(code -H "$Bo" $B/api/workouts/$ID)" 404
 check "update" "$(curl -s -X PUT -H "$A" -H 'Content-Type: application/json' -d '{"name":"Renamed","circuits":3,"exercises":[{"name":"Burpees"}]}' $B/api/workouts/$ID | sed -E 's/"id":[0-9]+/"id":N/g')" '{"id":N,"name":"Renamed","spotifyUrl":null,"exercises":[{"id":N,"name":"Burpees","duration":30,"order":0}],"circuits":3,"isPublic":false}'
 check "update other user's" "$(code -X PUT -H "$Bo" -H 'Content-Type: application/json' -d '{"name":"x"}' $B/api/workouts/$ID)" 404
 check "complete" "$(curl -s -H "$A" -H 'Content-Type: application/json' -d '{}' $B/api/workouts/$ID/complete | grep -oE '"duration_seconds":[0-9]+,"workout_name":"Renamed"')" '"duration_seconds":90,"workout_name":"Renamed"'

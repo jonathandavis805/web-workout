@@ -1,0 +1,195 @@
+.watch,
+.lesson button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 700;
+  min-height: 42px;
+}
+.watch {
+  font-size: 14px;
+  margin-top: 6px;
+  color: #303ee0;
+}
+
+.watch:hover {
+  text-decoration: underline;
+}
+.lesson {
+  width: min(94vw, 460px);
+  max-height: 94dvh;
+  margin: auto;
+  background: #fffcf3;
+  color: var(--ink);
+  border: 2px solid;
+  text-align: left;
+}
+.lesson::backdrop {
+  background: #13131dcc;
+}
+.lesson header,
+.lesson-controls > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.lesson header {
+  background: var(--ink);
+  color: white;
+  padding: 10px 16px;
+}
+.lesson h2,
+.editor .lesson h2 {
+  font:
+    400 28px/1.2 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.lesson button {
+  padding: 0 10px;
+  font-size: 14px;
+}
+.studio {
+  display: block;
+  background: #f3f0e6;
+  width: 100%;
+  max-height: 41dvh;
+  border-bottom: 1px solid var(--rule);
+}
+.lesson-controls {
+  padding: 16px;
+}
+.lesson-controls strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  line-height: 1.25;
+}
+.lesson-controls strong span {
+  color: #3346db;
+  font:
+    400 28px Anton,
+    sans-serif;
+}
+.lesson .lesson-controls input[type="range"] {
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  margin: 6px 0;
+  accent-color: #3346db;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.lesson-controls button:first-child,
+.lesson button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-radius: 4px;
+}
+.lesson-controls button:last-child {
+  margin-left: auto;
+  border: 1px solid;
+  border-radius: 4px;
+}
+.lesson-controls p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lesson button:hover {
+  background: #3346db;
+  color: white;
+}
+
+.guide {
+  margin: 10px 0 16px;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+.guide-options {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4vw, 30px);
+  flex-wrap: wrap;
+}
+.guide-options label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 42px;
+  font-weight: 650;
+}
+.inline-demo {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  width: 100%;
+  max-height: none;
+  margin: 4px auto 12px;
+  border: none;
+}
+.inline-demo .studio {
+  height: 100%;
+  max-height: 185px;
+  border: none;
+}
+.inline-demo .lesson-controls {
+  padding: 10px 14px;
+  align-self: center;
+  min-width: 0;
+}
+.inline-demo .lesson-controls strong {
+  min-height: 42px;
+}
+.inline-demo .lesson-controls input[type="range"] {
+  margin: 0 0 4px;
+}
+.inline-demo .lesson-controls > div {
+  gap: 4px;
+}
+.inline-demo button {
+  padding: 0 8px;
+}
+.player:has(.inline-demo) .readout {
+  font-size: clamp(54px, 8vw, 92px);
+  margin-top: 8px;
+}
+.player:has(.inline-demo) :is(h1, .my-4) {
+  margin-block: 8px;
+}
+@media (max-width: 620px) {
+  .player:has(.inline-demo) {
+    padding: 12px;
+  }
+  .guide-options {
+    font-size: 14px;
+  }
+  .inline-demo {
+    grid-template-columns: 1fr;
+  }
+  .inline-demo .studio {
+    height: clamp(118px, 20dvh, 172px);
+  }
+  .inline-demo .lesson-controls {
+    padding: 4px 10px 8px;
+  }
+  .inline-demo .lesson-controls strong {
+    min-height: 36px;
+    font-size: 14px;
+  }
+  .inline-demo .lesson-controls strong span {
+    font-size: 21px;
+  }
+  .inline-demo button {
+    min-height: 36px;
+  }
+  .guide {
+    font-size: 14px;
+    margin: 4px 0 12px;
+  }
+}

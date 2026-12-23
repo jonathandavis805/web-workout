@@ -1,13 +1,16 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Masthead } from './components/Library';
+import { useAuth } from './auth'
+import { BrowserRouter as Router, Routes, Route, useMatch } from 'react-router-dom';
 import { WorkoutList } from './components/WorkoutList';
 import { WorkoutSetup } from './components/WorkoutSetup';
 import { ActiveWorkout } from './components/ActiveWorkout';
 import { WorkoutHeatmap } from './components/WorkoutHeatmap';
-import { AuthProvider, useAuth } from './AuthContext';
+import { AuthProvider } from './AuthContext';
 import { PublicWorkoutList } from './components/PublicWorkoutList';
 import { PairTv } from './components/PairTv';
 
 function AppContent() {
+  const playing = useMatch('/workout/:id');
 	const { user, loading, login } = useAuth();
 
 	if (loading) {
@@ -37,7 +40,8 @@ function AppContent() {
 
 	return (
 		<div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
-			<Routes>
+			{!playing && <Masthead />}
+            <Routes>
 				<Route path="/" element={<WorkoutList />} />
 				<Route path="/browse" element={<PublicWorkoutList />} />
 				<Route path="/create" element={<WorkoutSetup />} />
