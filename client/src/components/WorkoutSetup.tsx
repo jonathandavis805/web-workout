@@ -1,28 +1,28 @@
+import { Picker } from "./Picker";
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { createWorkout, getWorkout, updateWorkout } from "../api";
 import type { Exercise } from "../types";
-import { Plus, X, Save, ArrowLeft } from "lucide-react";
+import { Plus, X, Save } from "lucide-react";
 
 export const WorkoutSetup = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const [name, setName] = useState("");
-  // const [spotifyUrl, setSpotifyUrl] = useState('');
+  const [spotifyUrl, setSpotifyUrl] = useState("");
   const [circuits, setCircuits] = useState(1);
   const [isPublic, setPublic] = useState(false);
   const [exercises, setExercises] = useState<Exercise[]>([
     { name: "", duration: 30, order: 0 },
   ]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(id));
 
   useEffect(() => {
     if (id) {
-      setLoading(true);
       getWorkout(parseInt(id))
         .then((data) => {
           setName(data.name);
-          // setSpotifyUrl(data.spotifyUrl || '');
+          setSpotifyUrl(data.spotifyUrl || "");
           setExercises(data.exercises.sort((a, b) => a.order - b.order));
           setCircuits(data.circuits ?? 1);
           setPublic(data.isPublic ?? false);
@@ -65,7 +65,7 @@ export const WorkoutSetup = () => {
       return alert("Please add at least one exercise");
 
     try {
-      const workoutData = { name, circuits, exercises, isPublic };
+      const workoutData = { name, circuits, exercises, isPublic, spotifyUrl };
       if (id) {
         await updateWorkout(parseInt(id), workoutData);
       } else {
@@ -82,21 +82,14 @@ export const WorkoutSetup = () => {
     return <div className="p-8 text-center">Loading workout data...</div>;
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <button
-        onClick={() => navigate("/")}
-        className="flex items-center gap-2 text-gray-500 hover:text-gray-800 mb-6"
-      >
-        <ArrowLeft size={20} /> Back to Dashboard
-      </button>
-
+    <div className="editor max-w-3xl mx-auto p-6">
       <h1 className="text-3xl font-bold text-gray-900 mb-8">
-        {id ? "Edit Workout" : "Create New Workout"}
+        {id ? "Edit Workout" : "New workout"}
       </h1>
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <div className="grid md:grid-cols-3 gap-3">
-          <div>
+        <div className="grid grid-cols-2 md:grid-cols-[3fr_1fr_1fr] gap-3">
+          <div className="col-span-2 md:col-span-1">
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Workout Name
             </label>
@@ -111,11 +104,13 @@ export const WorkoutSetup = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Default Circuit Count
+              Rounds
             </label>
             <input
               type="number"
-              value={circuits}
+              required
+              min="1"
+              value={circuits || ""}
               onChange={(e) => setCircuits(parseInt(e.target.value))}
               className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#1DB954] focus:border-[#1DB954] outline-none transition"
             />
@@ -125,7 +120,13 @@ export const WorkoutSetup = () => {
               Make Public
             </label>
             <label className="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" onChange={(e) => setPublic(e.target.checked)} checked={isPublic} className="sr-only peer" />
+              <input
+                type="checkbox"
+                aria-label="Make public"
+                onChange={(e) => setPublic(e.target.checked)}
+                checked={isPublic}
+                className="sr-only peer"
+              />
               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
               <span className="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300"></span>
             </label>
@@ -152,38 +153,57 @@ export const WorkoutSetup = () => {
               <span className="mt-3 text-gray-400 font-mono w-6">
                 {index + 1}.
               </span>
-              <div className="flex-1 space-y-3">
-                <input
-                  type="text"
-                  value={exercise.name}
-                  onChange={(e) =>
-                    updateExercise(index, "name", e.target.value)
-                  }
-                  className="w-full px-3 py-2 rounded border border-gray-300 focus:ring-1 focus:ring-blue-500 outline-none"
-                  placeholder="Exercise Name (e.g., Pushups)"
-                  required
+              <div className="flex-1 min-w-0 space-y-3">
+                <Picker
+                  name={exercise.name}
+                  change={(name) => updateExercise(index, "name", name)}
                 />
-                <div className="flex items-center gap-2">
-                  <label className="text-sm text-gray-500">
-                    Duration (sec):
-                  </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Target type"
+                    value={exercise.reps == null ? "Seconds" : "Reps"}
+                    onChange={(e) =>
+                      setExercises(
+                        exercises.map((ex, i) =>
+                          i === index
+                            ? {
+                                ...ex,
+                                duration:
+                                  Number.isInteger(ex.duration) &&
+                                  ex.duration > 0
+                                    ? ex.duration
+                                    : 30,
+                                reps:
+                                  e.target.value === "Reps" ? 10 : undefined,
+                              }
+                            : ex,
+                        ),
+                      )
+                    }
+                  >
+                    <option>Seconds</option>
+                    <option>Reps</option>
+                  </select>
                   <input
+                    required
+                    aria-label="Target"
                     type="number"
-                    value={exercise.duration}
+                    min="1"
+                    className="w-24 border rounded p-2"
+                    value={(exercise.reps ?? exercise.duration) || ""}
                     onChange={(e) =>
                       updateExercise(
                         index,
-                        "duration",
-                        parseInt(e.target.value) || 0,
+                        exercise.reps == null ? "duration" : "reps",
+                        Number(e.target.value),
                       )
                     }
-                    className="w-24 px-3 py-2 rounded border border-gray-300 focus:ring-1 focus:ring-blue-500 outline-none"
-                    min="1"
                   />
                 </div>
               </div>
               <button
                 type="button"
+                aria-label={`Remove exercise ${index + 1}`}
                 onClick={() => removeExercise(index)}
                 className="p-2 text-gray-400 hover:text-red-500 transition"
               >

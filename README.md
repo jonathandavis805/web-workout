@@ -38,3 +38,13 @@ Production secrets are set on the Pages project:
 npx wrangler pages secret put GOOGLE_CLIENT_ID --project-name=gruuve
 npx wrangler pages secret put GOOGLE_CLIENT_SECRET --project-name=gruuve
 ```
+
+### Web exercise library and camera
+
+Apply the D1 migrations before using the editor. Migration 0002 keeps existing rows timed. A positive `reps` target takes precedence over `duration` in the web player. Older clients including Roku still use the duration (default 30 seconds). Web completions report elapsed active seconds excluding pauses and breaks.
+
+Choose a suggested exercise or enter a custom name for manual tracking. Use the indicated view, fit your whole body in frame, and start in the first position. Enable Camera coach on localhost or HTTPS and press Start. Pausing, restarting or leaving the exercise releases the camera. Camera frames and scores stay in the browser. The app stores completion time, not scores.
+
+The model tracks one projected joint angle on the more visible side. Two frames near start, two at or beyond 55% of the expected excursion and a return near start count as one rep. The score is the peak fraction of the expected range, capped at 100%. Camera perspective, movement speed and occlusion affect estimates. It cannot assess overall form, load, balance or safety.
+
+The client serves [MediaPipe Pose Landmarker Lite, float16 v1](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) from `client/public/pose.task` with the WebAssembly runtime from tasks-vision. Run `npm --prefix client test` with Node 22.18+ for search, pose and session tests. Run `npm test` after building to exercise the API with local D1.

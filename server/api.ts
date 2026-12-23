@@ -25,6 +25,7 @@ interface ExerciseRow {
   workout_id: number;
   name: string;
   duration: number;
+  reps: number | null;
   order: number;
 }
 interface WorkoutInput {
@@ -32,7 +33,7 @@ interface WorkoutInput {
   spotifyUrl?: string | null;
   circuits?: number | null;
   isPublic?: boolean;
-  exercises?: { name?: string; duration?: number }[];
+  exercises?: { name?: string; duration?: number; reps?: number }[];
 }
 interface TvDeviceRow {
   id: number;
@@ -84,7 +85,7 @@ async function loadWorkouts(env: Env, where: string, ...binds: unknown[]) {
 
   // Subquery rather than an IN list of ids: D1 caps bound parameters at 100 per query.
   const { results: exercises } = await env.DB.prepare(
-    `SELECT id, workout_id, name, duration, "order" FROM exercise
+    `SELECT id, workout_id, name, duration, reps, "order" FROM exercise
      WHERE workout_id IN (SELECT id FROM workout WHERE ${where}) ORDER BY "order", id`,
   )
     .bind(...binds)
@@ -96,30 +97,41 @@ async function loadWorkouts(env: Env, where: string, ...binds: unknown[]) {
     spotifyUrl: w.spotify_url,
     exercises: exercises
       .filter((e) => e.workout_id === w.id)
-      .map(({ id, name, duration, order }) => ({ id, name, duration, order })),
+      .map(({ id, name, duration, reps, order }) => ({ id, name, duration, ...(reps ? { reps } : {}), order })),
     circuits: w.circuits,
     isPublic: w.is_public === null ? null : Boolean(w.is_public),
   }));
 }
 
-async function loadWorkout(env: Env, id: number, userId: number) {
-  const [workout] = await loadWorkouts(env, "id = ? AND user_id = ?", id, userId);
+async function loadWorkout(env: Env, id: number, userId: number, publicOk = false) {
+  const [workout] = await loadWorkouts(env, publicOk ? "id = ? AND (user_id = ? OR is_public = 1)" : "id = ? AND user_id = ?", id, userId);
   return workout ?? null;
+}
+
+function positive(value: number | undefined) {
+  return value === undefined || (Number.isSafeInteger(value) && value > 0);
+}
+
+function validWorkout(data: WorkoutInput | null | undefined): data is WorkoutInput & { name: string } {
+  return typeof data?.name === "string" && !!data.name.trim() && positive(data.circuits ?? 1) &&
+    Array.isArray(data.exercises) && data.exercises.length > 0 &&
+    data.exercises.every(ex => typeof ex?.name === "string" && !!ex.name.trim() && positive(ex.duration) && positive(ex.reps));
 }
 
 function insertExercises(env: Env, workoutId: number, data: WorkoutInput) {
   return (data.exercises ?? []).map((ex, index) =>
-    env.DB.prepare('INSERT INTO exercise (workout_id, name, duration, "order") VALUES (?, ?, ?, ?)').bind(
+    env.DB.prepare('INSERT INTO exercise (workout_id, name, duration, reps, "order") VALUES (?, ?, ?, ?, ?)').bind(
       workoutId,
       ex.name ?? "Exercise",
       ex.duration ?? 30,
+      ex.reps ?? null,
       index,
     ),
   );
 }
 
 async function recordCompletion(env: Env, userId: number, workoutId: number, durationSeconds?: number) {
-  const workout = await loadWorkout(env, workoutId, userId);
+  const workout = await loadWorkout(env, workoutId, userId, true);
   if (!workout) return error("Not found", 404);
   const total = workout.exercises.reduce((sum, ex) => sum + ex.duration, 0) * (workout.circuits || 1);
   const completion = await env.DB.prepare(
@@ -159,7 +171,7 @@ const routes: [string, RegExp, Handler][] = [
     "GET",
     /^\/api\/workouts\/(\d+)$/,
     withUser(async ({ env, params }, user) => {
-      const workout = await loadWorkout(env, Number(params[0]), user.id);
+      const workout = await loadWorkout(env, Number(params[0]), user.id, true);
       return workout ? json(workout) : error("Not found", 404);
     }),
   ],
@@ -169,7 +181,7 @@ const routes: [string, RegExp, Handler][] = [
     /^\/api\/workouts$/,
     withUser(async ({ env, request }, user) => {
       const data = await readJson<WorkoutInput>(request);
-      if (!data?.name) return error("Name is required", 400);
+      if (!validWorkout(data)) return error("Provide a workout name, named exercises and positive whole numbers", 400);
       const created = await env.DB.prepare(
         "INSERT INTO workout (user_id, name, spotify_url, circuits, is_public) VALUES (?, ?, ?, ?, ?) RETURNING id",
       )
@@ -189,7 +201,7 @@ const routes: [string, RegExp, Handler][] = [
       const id = Number(params[0]);
       if (!(await loadWorkout(env, id, user.id))) return error("Not found", 404);
       const data = await readJson<WorkoutInput>(request);
-      if (!data?.name) return error("Name is required", 400);
+      if (!validWorkout(data)) return error("Provide a workout name, named exercises and positive whole numbers", 400);
       await env.DB.batch([
         env.DB.prepare("UPDATE workout SET name = ?, spotify_url = ?, circuits = ?, is_public = ? WHERE id = ?").bind(
           data.name,

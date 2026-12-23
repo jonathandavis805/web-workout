@@ -1,25 +1,9 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import type {ReactNode} from 'react';
 import { getUser } from './api';
 import type { User } from './types';
 
-interface AuthContextType {
-  user: User | null;
-  login: () => void;
-  logout: () => void;
-  loading: boolean;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
-};
-
+import { AuthContext } from './auth'
 interface AuthProviderProps {
   children: ReactNode;
 }

@@ -1,0 +1,1 @@
+ALTER TABLE exercise ADD COLUMN reps INTEGER CHECK (reps > 0);

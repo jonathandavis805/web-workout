@@ -7,6 +7,7 @@ export interface User {
 export interface Exercise {
   id?: number;
   name: string;
+  reps?: number;
   duration: number;
   order: number;
 }
